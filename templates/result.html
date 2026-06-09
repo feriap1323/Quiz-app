@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <h1 class="logo">Quiz<span>App</span></h1>
+      <div class="nav-right">
+        <i class="fas fa-trophy nav-icon" style="color:#ffd700"></i>
+        <span>Result</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="container animate-fade">
+
+      <!-- SCORE CIRCLE -->
+      <div class="score-circle">
+        <div class="score-num">{{ score }}/{{ total }}</div>
+        <div class="score-sub">Score</div>
+      </div>
+
+      <!-- MESSAGE -->
+      {% if score == total %}
+        <h1>Perfect Score! 🏆</h1>
+        <p class="result-msg">Outstanding! You got every answer right!</p>
+      {% elif score >= 7 %}
+        <h1>Great Job! 🎉</h1>
+        <p class="result-msg">Excellent! You have strong Frontend knowledge!</p>
+      {% elif score >= 4 %}
+        <h1>Good Effort! 👍</h1>
+        <p class="result-msg">Not bad! Keep practicing and you will improve!</p>
+      {% else %}
+        <h1>Keep Learning! 💪</h1>
+        <p class="result-msg">Don't give up! Review the topics and try again!</p>
+      {% endif %}
+
+      <!-- STATS -->
+      <div class="result-stats">
+        <div class="stat-box green">
+          <i class="fas fa-check"></i>
+          <div class="stat-val">{{ score }}</div>
+          <div class="stat-lbl">Correct</div>
+        </div>
+        <div class="stat-box red">
+          <i class="fas fa-times"></i>
+          <div class="stat-val">{{ total - score }}</div>
+          <div class="stat-lbl">Wrong</div>
+        </div>
+        <div class="stat-box blue">
+          <i class="fas fa-list"></i>
+          <div class="stat-val">{{ total }}</div>
+          <div class="stat-lbl">Total</div>
+        </div>
+      </div>
+
+      <a href="/" class="btn">
+        <i class="fas fa-rotate-left" style="margin-right:8px"></i> Restart Quiz
+      </a>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with <span class="heart">❤️</span> by <strong>Feri Patel</strong></p>
+    <p class="footer-sub">Frontend Developer | Silver Oak University</p>
+  </footer>
+
+</body>
+</html>

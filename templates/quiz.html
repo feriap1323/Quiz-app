@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <h1 class="logo">Quiz<span>App</span></h1>
+      <div class="nav-right">
+        <i class="fas fa-brain nav-icon"></i>
+        <span>Question {{ num }} / {{ total }}</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="container animate-fade">
+
+      <!-- PROGRESS -->
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: {{ (num / total * 100) | int }}%"></div>
+        </div>
+        <span class="progress-label">{{ (num / total * 100) | int }}%</span>
+      </div>
+
+      <!-- QUESTION NUMBER -->
+      <p class="q-num">
+        <i class="fas fa-circle-question" style="margin-right:6px; color:#bc13fe"></i>
+        Question {{ num }} of {{ total }}
+      </p>
+
+      <!-- QUESTION -->
+      <h2>{{ question.question }}</h2>
+
+      <!-- OPTIONS -->
+      <form method="POST" action="/quiz">
+        {% for i in range(question.options | length) %}
+          <button type="submit" name="answer" value="{{ i }}" class="option">
+            <span class="option-letter">{{ ['A','B','C','D'][i] }}</span>
+            {{ question.options[i] }}
+          </button>
+        {% endfor %}
+      </form>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with <span class="heart">❤️</span> by <strong>Feri Patel</strong></p>
+    <p class="footer-sub">Frontend Developer | Silver Oak University</p>
+  </footer>
+
+</body>
+</html>

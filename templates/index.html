@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <h1 class="logo">Quiz<span>App</span></h1>
+      <div class="nav-right">
+        <i class="fas fa-brain nav-icon"></i>
+        <span>Frontend Quiz</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="container animate-fade">
+      <div class="home-icon">🧠</div>
+      <h1>Frontend Quiz</h1>
+      <p>Test your HTML, CSS & JavaScript knowledge!</p>
+
+      <div class="info-boxes">
+        <div class="info-box">
+          <i class="fas fa-question-circle"></i>
+          <span>10 Questions</span>
+        </div>
+        <div class="info-box">
+          <i class="fas fa-clock"></i>
+          <span>5 Minutes</span>
+        </div>
+        <div class="info-box">
+          <i class="fas fa-star"></i>
+          <span>Beginner</span>
+        </div>
+      </div>
+
+      <a href="/quiz" class="btn">
+        <i class="fas fa-play" style="margin-right:8px"></i> Start Quiz
+      </a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with <span class="heart">❤️</span> by <strong>Feri Patel</strong></p>
+    <p class="footer-sub">Frontend Developer | Silver Oak University</p>
+  </footer>
+
+</body>
+</html>
